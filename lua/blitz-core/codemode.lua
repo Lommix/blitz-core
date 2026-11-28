@@ -18,9 +18,9 @@ An image read by a tool (tools.read on a png or jpg) is attached to the result a
 print(...) output and the return value are the only text that enters the chat. Nested tool results never do: filter them inside the script and keep only what you need.
 Tables use Lua syntax: `command = "..."`, never JSON colons.]]
 
-local DEFAULT_SNIPPET = ""
--- "Batch tool calls into one Lua script: parallel calls, loops, output filtered before it enters the chat"
-local DEFAULT_GUIDELINES = "" -- "Codemode is active. Use it to batch calls effectively"
+local DEFAULT_SNIPPET =
+	"Batch tool calls into one Lua script: parallel calls, loops, output filtered before it enters the chat"
+local DEFAULT_GUIDELINES = "Codemode is active. Use it to batch calls effectively"
 
 local PUNCT_CHARS = "{}[]:,"
 
@@ -318,7 +318,8 @@ local function run_script(ctx, call, args_by_name)
 	if not fn then
 		local message = tostring(err)
 		if message:find("expected near") or message:find("unexpected symbol") then
-			message = message .. '\ncodemode calls tools via the tools table: tools.bash{ command = "..." }; equals, not JSON colons'
+			message = message
+				.. '\ncodemode calls tools via the tools table: tools.bash{ command = "..." }; equals, not JSON colons'
 		end
 		error(message)
 	end
